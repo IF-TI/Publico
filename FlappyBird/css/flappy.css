@@ -1,58 +1,241 @@
-*{
+* {
     box-sizing: border-box;
 }
+
 @font-face {
     font-family: 'Pixel';
     src: url('../fonts/Pixel.ttf');
 }
-[wm-flappy]{
+
+[wm-flappy] {
     position: relative;
     border: 5px solid dodgerblue;
     height: 700px;
     width: 1200px;
-    margin:  15px;
-    background-color: deepskyblue;
-    overflow: hidden;    
+    margin: 15px;
+    background: linear-gradient(180deg, #4ec0ca 0%, #87e0e8 80%, #ded895 80%, #ded895 100%);
+    overflow: hidden;
+    user-select: none;
+    cursor: pointer;
 }
 
 .passaro {
     position: absolute;
     width: 60px;
     left: calc(50% - 30px);
+    transition: transform 0.1s ease-out;
+    z-index: 10;
 }
-.par-de-barreiras{
+
+.par-de-barreiras {
     position: absolute;
     top: 0;
     height: 100%;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-
 }
-.barreira{
+
+.barreira {
     display: flex;
     flex-direction: column;
-    align-items: center;    
+    align-items: center;
 }
-.barreira .borda{
+
+.barreira .borda {
     height: 30px;
     width: 130px;
-    background:  linear-gradient(90deg, #639301, #A5E82E);
+    background: linear-gradient(90deg, #639301, #A5E82E);
     border: 2px solid #000;
 }
 
-.barreira .corpo{
+.barreira .corpo {
     height: 150px;
     width: 110px;
-    background:  linear-gradient(90deg, #639301, #A5E82E);
+    background: linear-gradient(90deg, #639301, #A5E82E);
     border-left: 2px solid #000;
     border-right: 2px solid #000;
 }
-.progresso{
+
+/* Placar centralizado no topo */
+.progresso {
     position: absolute;
-    top: 10px;
-    right: 10px;
-    font-family: Pixel;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Pixel', sans-serif;
     font-size: 70px;
-    z-index: 10;
+    color: #fff;
+    text-shadow: 3px 3px 0 #000, -2px -2px 0 #000;
+    z-index: 100;
+}
+
+/* Telas de Interface (Início e Game Over) */
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    font-family: 'Pixel', sans-serif;
+    color: #fff;
+    text-align: center;
+}
+
+.overlay.oculto {
+    display: none;
+}
+
+.overlay h2 {
+    font-size: 64px;
+    margin: 0 0 20px 0;
+    color: #f8e71c;
+    text-shadow: 4px 4px 0 #000;
+}
+
+.painel-placar {
+    background: #ded895;
+    border: 4px solid #543847;
+    border-radius: 12px;
+    padding: 25px 50px;
+    margin-bottom: 25px;
+    color: #543847;
+    box-shadow: 0 8px 0 rgba(0, 0, 0, 0.3);
+}
+
+.painel-placar p {
+    font-size: 28px;
+    margin: 10px 0;
+}
+
+.medalha {
+    font-size: 22px;
+    margin-top: 12px;
+    padding: 6px 14px;
+    border-radius: 8px;
+    display: inline-block;
+    background: #fff3b0;
+    border: 2px solid #543847;
+}
+
+.btn-jogar {
+    font-family: 'Pixel', sans-serif;
+    font-size: 20px;
+    padding: 15px 40px;
+    background: #2860d8;
+    color: #fff;
+    border: 3px solid #fff;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #113686;
+    transition: transform 0.1s;
+}
+
+.btn-jogar:hover {
+    background: #3a78ff;
+}
+
+.btn-jogar:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #113686;
+}
+
+.instrucao {
+    margin-top: 18px;
+    font-size: 20px;
+    text-shadow: 2px 2px 0 #000;
+}
+
+/* Flash branco ao colidir */
+.flash {
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 150;
+    transition: opacity 0.25s ease-out;
+}
+
+.flash.ativo {
+    opacity: 0.85;
+}
+
+/* Cores dos canos por dificuldade */
+[wm-flappy].dif-facil .barreira .borda,
+[wm-flappy].dif-facil .barreira .corpo {
+    background: linear-gradient(90deg, #639301, #A5E82E);
+}
+
+[wm-flappy].dif-medio .barreira .borda,
+[wm-flappy].dif-medio .barreira .corpo {
+    background: linear-gradient(90deg, #c85a00, #ff9838);
+}
+
+[wm-flappy].dif-dificil .barreira .borda,
+[wm-flappy].dif-dificil .barreira .corpo {
+    background: linear-gradient(90deg, #9e1b1b, #e64848);
+}
+
+.seletor-dificuldade {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.btn-dificuldade {
+    font-family: 'Pixel', sans-serif;
+    font-size: 20px;
+    padding: 10px 18px;
+    color: #fff;
+    border: 3px solid rgba(255, 255, 255, 0.75);
+    border-radius: 8px;
+    cursor: pointer;
+    opacity: 0.78;
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.65);
+    transition: transform 0.1s, opacity 0.15s, box-shadow 0.15s, filter 0.15s;
+}
+
+.btn-dificuldade:hover {
+    opacity: 0.95;
+    filter: brightness(1.06);
+}
+
+.btn-dificuldade.ativo {
+    opacity: 1;
+    border-color: #fff;
+    transform: translateY(-2px) scale(1.04);
+}
+
+/* Cor do botão Fácil (mesmo gradiente verde dos canos) */
+.btn-dificuldade[data-dif="facil"] {
+    background: linear-gradient(90deg, #639301, #A5E82E);
+    box-shadow: 0 4px 0 #3f5e00;
+}
+
+.btn-dificuldade[data-dif="facil"].ativo {
+    box-shadow: 0 6px 0 #3f5e00, 0 0 12px rgba(165, 232, 46, 0.55);
+}
+
+/* Cor do botão Médio (mesmo gradiente laranja dos canos) */
+.btn-dificuldade[data-dif="medio"] {
+    background: linear-gradient(90deg, #c85a00, #ff9838);
+    box-shadow: 0 4px 0 #7a3600;
+}
+
+.btn-dificuldade[data-dif="medio"].ativo {
+    box-shadow: 0 6px 0 #7a3600, 0 0 12px rgba(255, 152, 56, 0.55);
+}
+
+/* Cor do botão Difícil (mesmo gradiente avermelhado dos canos) */
+.btn-dificuldade[data-dif="dificil"] {
+    background: linear-gradient(90deg, #9e1b1b, #e64848);
+    box-shadow: 0 4px 0 #5e0e0e;
+}
+
+.btn-dificuldade[data-dif="dificil"].ativo {
+    box-shadow: 0 6px 0 #5e0e0e, 0 0 12px rgba(230, 72, 72, 0.55);
 }
